@@ -9,6 +9,14 @@ const PIX_KEY = "tameirao.controle@gmail.com";
 const GOAL_DEFAULT = 1000;
 const DRAW_AT = "2026-12-31T12:00:00-03:00";
 const app = express();
+let initPromise = null;
+app.use(async (req, res, next) => {
+  try {
+    if (!initPromise) initPromise = db.init();
+    await initPromise;
+    next();
+  } catch (e) { next(e); }
+});
 app.use(express.json());
 app.use(express.static(__dirname + "/public"));
 
@@ -252,6 +260,9 @@ app.post("/api/admin/draw/reset", admin, async (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
-db.init().then(() => {
-  app.listen(PORT, () => console.log("Rifa do Chapéu rodando na porta " + PORT));
-});
+if (require.main === module) {
+  db.init().then(() => {
+    app.listen(PORT, () => console.log("Rifa do Chapéu rodando na porta " + PORT));
+  });
+}
+module.exports = app;
