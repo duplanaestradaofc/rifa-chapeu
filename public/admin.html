@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Organizador — Rifa do Chapéu</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#12060a;color:#fff5f0;margin:0;padding:16px}
+.wrap{max-width:900px;margin:0 auto}.card{background:#1e0b12;border:1px solid #57202f;border-radius:14px;padding:16px;margin:14px 0}
+input,button,select{padding:12px;border-radius:10px;font-size:15px}
+input{background:#2c1019;color:#fff;border:2px solid #57202f}
+button{background:#ff9500;border:none;font-weight:800;cursor:pointer}
+button.green{background:#30d158;color:#fff}button.red{background:#ff2d55;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 4px;border-bottom:1px solid #3a1622;text-align:left;vertical-align:top}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.grid div{background:#2c1019;border-radius:12px;padding:12px}.grid b{font-size:22px;display:block;color:#ffd60a}
+#drawAnim{font-size:64px;font-weight:900;text-align:center;color:#ffd60a;min-height:80px}
+.err{color:#ff7b7b;font-weight:700}
+</style></head><body><div class="wrap">
+<h1>🎩 Organizador — Rifa do Chapéu</h1>
+<div class="card" id="login"><label>Senha do organizador<br><input type="password" id="pass"></label>
+<button id="enter">Entrar</button><p class="err" id="loginErr"></p></div>
+<div id="panel" hidden>
+  <div class="card"><h2>💰 Contabilidade</h2><div class="grid" id="acc"></div>
+  <p><button id="csv">⬇️ Exportar compradores (CSV)</button>
+  Meta da porcentagem: <input id="goal" type="number" style="width:90px"> <button id="goalBtn">Salvar</button></p></div>
+
+  <div class="card"><h2>🏆 Sorteio (31/12 meio-dia)</h2><div id="drawAnim"></div>
+  <p id="drawResult" style="text-align:center;font-weight:900"></p>
+  <p style="text-align:center"><button class="green" id="drawBtn">🎲 SORTEAR AGORA</button>
+  <button class="red" id="drawReset">Resetar sorteio</button></p></div>
+
+  <div class="card"><h2>🎁 Bilhete premiado escondido</h2>
+  Número <input id="pzN" type="number" style="width:90px"> Prêmio <input id="pzPrize" placeholder="Ex.: R$ 50 no Pix">
+  <button id="pzBtn">Esconder</button><div id="pzList"></div></div>
+
+  <div class="card"><h2>✍️ Venda manual (já paga)</h2>
+  Nome <input id="mName"> WhatsApp <input id="mPhone"> Cidade <input id="mCity"> Qtd <input id="mQty" type="number" value="10" style="width:80px">
+  <button id="mBtn">Registrar</button><p id="mResult"></p></div>
+
+  <div class="card"><h2>🧾 Pedidos</h2>
+  <input id="search" placeholder="Buscar nome, telefone ou cidade..." style="width:100%">
+  <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Comprador</th><th>Qtd</th><th>Valor</th><th>Status</th><th>Números</th><th>Ações</th></tr></thead>
+  <tbody id="orders"></tbody></table></div></div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id),fmt=c=>"R$ "+(c/100).toFixed(2).replace(".",",");
+let pass=sessionStorage.getItem("rifaPass")||"",state=null;
+const api=(url,opts={})=>fetch(url,{...opts,headers:{"Content-Type":"application/json","x-admin-password":pass,...(opts.headers||{})}});
+async function load(){
+  const r=await api("/api/admin/state");const d=await r.json();
+  if(!r.ok){$("loginErr").textContent=d.error;return false}
+  state=d;$("login").hidden=true;$("panel").hidden=false;
+  const a=d.accounting;
+  $("acc").innerHTML=[["Arrecadado (pago)",fmt(a.arrecadadoCents)],["A receber (pendente)",fmt(a.aReceberCents)],
+   ["Bilhetes pagos",a.bilhetesPagos],["Bilhetes pendentes",a.bilhetesPendentes],
+   ["Compradores pagos",a.compradores],["Pedidos",a.pedidos]]
+   .map(x=>"<div>"+x[0]+"<b>"+x[1]+"</b></div>").join("");
+  $("goal").value=d.goal;
+  $("pzList").innerHTML=d.prizeTickets.map(p=>"<p>Número "+String(p.n).padStart(4,"0")+" — "+p.prize+
+    (p.revealedOrderId?" ✅ revelado no pedido #"+p.revealedOrderId:" 🙈 escondido")+"</p>").join("")||"<p>Nenhum ainda.</p>";
+  if(d.draw)$("drawResult").textContent="🏆 Ganhador: número "+String(d.draw.n).padStart(4,"0")+" — "+d.draw.name+" ("+d.draw.city+")";
+  renderOrders();return true;
+}
+function renderOrders(){
+  const q=$("search").value.toLowerCase();
+  $("orders").innerHTML=state.orders.filter(o=>!q||(o.name+o.phone+o.city).toLowerCase().includes(q)).map(o=>
+   "<tr><td>"+o.id+"</td><td><b>"+o.name+"</b><br>"+o.phone+"<br>"+o.city+"<br><small>"+new Date(o.createdAt).toLocaleString("pt-BR")+" · código "+o.code+"</small></td>"+
+   "<td>"+o.qty+"</td><td>"+fmt(o.totalCents)+"</td><td>"+o.status+
+   (o.prizes.length?"<br>🎁 "+o.prizes.map(p=>p.prize).join(", "):"")+"</td>"+
+   "<td>"+o.numbers.map(n=>String(n).padStart(4,"0")).join(" ")+"</td>"+
+   "<td>"+(o.status!=="pago"?'<button class="green" onclick="setStatus('+o.id+',\'pago\')">Confirmar Pix</button> ':"")+
+   (o.status!=="cancelado"?'<button class="red" onclick="setStatus('+o.id+',\'cancelado\')">Cancelar</button>':"")+"</td></tr>").join("");
+}
+$("search").oninput=renderOrders;
+window.setStatus=async(id,status)=>{await api("/api/admin/orders/"+id+"/status",{method:"POST",body:JSON.stringify({status})});load()};
+$("enter").onclick=async()=>{pass=$("pass").value;if(await load())sessionStorage.setItem("rifaPass",pass)};
+if(pass)load();
+$("csv").onclick=async()=>{const r=await api("/api/admin/export.csv");const b=await r.blob();
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="compradores-rifa.csv";a.click()};
+$("goalBtn").onclick=async()=>{await api("/api/admin/goal",{method:"POST",body:JSON.stringify({goal:$("goal").value})});load()};
+$("pzBtn").onclick=async()=>{const r=await api("/api/admin/prize-tickets",{method:"POST",
+  body:JSON.stringify({n:$("pzN").value,prize:$("pzPrize").value})});const d=await r.json();
+  if(!r.ok)alert(d.error);load()};
+$("mBtn").onclick=async()=>{const r=await api("/api/admin/manual-sale",{method:"POST",body:JSON.stringify(
+  {name:$("mName").value,phone:$("mPhone").value,city:$("mCity").value,qty:$("mQty").value})});
+  const d=await r.json();$("mResult").textContent=r.ok?("✅ Registrado! Números: "+d.numbers.map(n=>String(n).padStart(4,"0")).join(" ")+" · código "+d.code):d.error;load()};
+$("drawBtn").onclick=async()=>{
+  if(!confirm("Sortear agora entre os bilhetes pagos?"))return;
+  const r=await api("/api/admin/draw",{method:"POST",body:"{}"});const d=await r.json();
+  if(!r.ok){alert(d.error);return}
+  let i=0;const iv=setInterval(()=>{$("drawAnim").textContent=String(Math.floor(Math.random()*9999)).padStart(4,"0");
+    if(++i>30){clearInterval(iv);$("drawAnim").textContent=String(d.n).padStart(4,"0");
+    $("drawResult").textContent="🏆 Ganhador: "+d.name+" ("+d.city+") — número "+String(d.n).padStart(4,"0");load()}},80);
+};
+$("drawReset").onclick=async()=>{if(!confirm("Apagar o resultado e liberar novo sorteio?"))return;
+  await api("/api/admin/draw/reset",{method:"POST",body:"{}"});$("drawAnim").textContent="";$("drawResult").textContent="";load()};
+</script></body></html>

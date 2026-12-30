@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rifa do Chapéu — Dupla na Estrada</title>
+<meta name="description" content="Chapéu de palha de carnaúba de aba larga por R$ 2,99 o bilhete. Sorteio dia 31/12 ao meio-dia. Felipe + Wagner rumo a Copacabana!">
+<style>
+:root{--bg:#12060a;--card:#1e0b12;--red:#ff2d55;--orange:#ff9500;--yellow:#ffd60a;--green:#30d158;--text:#fff5f0;--muted:#ffb8a8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(120% 60% at 50% 0%,#4a0e1e 0%,var(--bg) 60%);color:var(--text);padding-bottom:96px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.marquee{background:linear-gradient(90deg,var(--red),var(--orange));color:#fff;font-weight:800;overflow:hidden;white-space:nowrap;padding:8px 0;font-size:14px}
+.marquee span{display:inline-block;padding-left:100%;animation:scroll 16s linear infinite}
+@keyframes scroll{to{transform:translateX(-100%)}}
+h1{font-size:34px;line-height:1.05;margin:18px 0 6px;text-transform:uppercase}
+h1 .hl{color:var(--yellow)}
+.sub{color:var(--muted);margin:0 0 14px}
+.hero{position:relative;border-radius:18px;overflow:hidden;border:3px solid var(--orange)}
+.hero img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover}
+.badge{position:absolute;top:12px;right:12px;background:var(--yellow);color:#5c2e00;font-weight:900;font-size:22px;padding:10px 14px;border-radius:14px;transform:rotate(4deg);animation:blink 1s steps(2,start) infinite;text-align:center}
+.badge small{display:block;font-size:11px;font-weight:700}
+@keyframes blink{50%{background:var(--red);color:#fff}}
+.thumbs{display:flex;gap:8px;margin:10px 0}
+.thumbs img{width:calc(20% - 7px);aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid transparent}
+.thumbs img.on{border-color:var(--yellow)}
+.card{background:var(--card);border:1px solid #57202f;border-radius:16px;padding:16px;margin:14px 0}
+.count{display:flex;gap:8px;text-align:center}
+.count div{flex:1;background:#2c1019;border-radius:12px;padding:10px 0}
+.count b{font-size:26px;display:block;color:var(--yellow)}
+.count small{color:var(--muted);text-transform:uppercase;font-size:11px}
+.bar{height:26px;background:#2c1019;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--red));width:0;transition:width .8s}
+.pct{font-size:30px;font-weight:900;color:var(--yellow)}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.packs button{background:#2c1019;color:var(--text);border:2px solid #57202f;border-radius:12px;padding:12px 0;font-weight:800;font-size:16px;cursor:pointer}
+.packs button:active{border-color:var(--yellow)}
+.qtyrow{display:flex;align-items:center;gap:10px;justify-content:center;margin:8px 0}
+.qtyrow button{width:48px;height:48px;border-radius:50%;border:none;background:var(--orange);font-size:24px;font-weight:900;cursor:pointer}
+.qtyrow input{width:110px;text-align:center;font-size:28px;font-weight:900;background:#2c1019;color:#fff;border:2px solid #57202f;border-radius:12px;padding:8px}
+.total{font-size:22px;text-align:center}.total b{color:var(--green);font-size:30px}
+.hint{text-align:center;color:var(--yellow);font-weight:700;min-height:20px}
+label{display:block;margin:12px 0 4px;font-weight:700}
+input[type=text],input[type=tel]{width:100%;padding:14px;border-radius:12px;border:2px solid #57202f;background:#2c1019;color:#fff;font-size:16px}
+.cta{display:block;width:100%;background:linear-gradient(90deg,var(--green),#0bb35a);color:#fff;border:none;border-radius:14px;padding:18px;font-size:20px;font-weight:900;cursor:pointer;animation:pulse 1.2s ease-in-out infinite;margin-top:16px}
+@keyframes pulse{50%{transform:scale(1.03);box-shadow:0 0 26px rgba(48,209,88,.7)}}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(18,6,10,.96);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;border-top:2px solid var(--orange);z-index:5}
+.sticky .t{font-weight:900;font-size:18px}.sticky button{flex:1;background:linear-gradient(90deg,var(--red),var(--orange));color:#fff;border:none;border-radius:12px;padding:16px;font-size:17px;font-weight:900;cursor:pointer}
+table{width:100%;border-collapse:collapse}td{padding:8px 4px;border-bottom:1px solid #3a1622}
+.err{color:#ff7b7b;font-weight:700;min-height:20px}
+.qr{display:block;margin:12px auto;background:#fff;padding:10px;border-radius:14px;width:240px}
+.copybtn{width:100%;padding:14px;border-radius:12px;border:2px solid var(--yellow);background:transparent;color:var(--yellow);font-weight:900;font-size:16px;cursor:pointer;margin:6px 0}
+.nums{font-size:20px;font-weight:900;color:var(--yellow);word-break:break-word;text-align:center}
+small.reg{color:var(--muted);line-height:1.5;display:block}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="marquee"><span>🔥 SORTEIO DIA 31/12 AO MEIO-DIA 🔥 BILHETE SÓ R$ 2,99 🔥 A CADA 10 O PREÇO CAI 🔥 AJUDA A SAVEIRO A CHEGAR EM COPACABANA 🔥&nbsp;</span></div>
+<div class="wrap">
+  <h1>Ganha esse <span class="hl">chapéu de carnaúba</span> e bota a Saveiro em Copacabana!</h1>
+  <p class="sub">Felipe (@304felipe) + Wagner (@wagner_tameirao) — @dupla_naestrada. 890 km BH ➡️ Copacabana na Saveiro quadrada. <b>PRONTO PRA NADA, DISPOSTO A TUDO!</b></p>
+  <div class="hero"><img id="hero" src="/fotos/chapeu-1.jpg" alt="Chapéu de palha de carnaúba de aba larga">
+    <div class="badge">R$ 2,99<small>o bilhete</small></div></div>
+  <div class="thumbs" id="thumbs"></div>
+
+  <div class="card">
+    <b>⏰ Sorteio dia 31/12 ao meio-dia</b>
+    <div class="count" style="margin-top:10px">
+      <div><b id="cd-d">–</b><small>dias</small></div><div><b id="cd-h">–</b><small>horas</small></div>
+      <div><b id="cd-m">–</b><small>min</small></div><div><b id="cd-s">–</b><small>seg</small></div>
+    </div>
+    <p style="margin:14px 0 6px"><span class="pct" id="pct">0%</span> <b>vendido</b> — corre que tá acabando!</p>
+    <div class="bar"><i id="barfill"></i></div>
+    <p id="prizeInfo" style="color:var(--yellow);font-weight:800"></p>
+    <p id="drawInfo" style="font-weight:900;color:var(--green)"></p>
+  </div>
+
+  <div class="card" id="buy">
+    <h2 style="margin:0">🎟️ Quantos bilhetes tu quer?</h2>
+    <p style="color:var(--muted)">A cada <b>10 bilhetes</b>, cada um fica <b>1 centavo mais barato</b>. Quanto mais, mais barato!</p>
+    <div class="packs" id="packs"></div>
+    <div class="qtyrow"><button id="minus" aria-label="Diminuir">−</button>
+      <input id="qty" type="number" min="1" value="10"><button id="plus" aria-label="Aumentar">+</button></div>
+    <p class="total">Total: <b id="total">R$ 29,80</b><br><small id="unit"></small></p>
+    <p class="hint" id="hint"></p>
+    <label>Teu nome completo</label><input type="text" id="name" autocomplete="name" placeholder="Ex.: Maria Silva">
+    <label>Teu WhatsApp com DDD</label><input type="tel" id="phone" autocomplete="tel" placeholder="Ex.: 31 99999-9999">
+    <label>Tua cidade</label><input type="text" id="city" placeholder="Ex.: Belo Horizonte - MG">
+    <p class="err" id="err"></p>
+    <button class="cta" id="buyBtn">QUERO PARTICIPAR AGORA 🚀</button>
+  </div>
+
+  <div class="card" id="pay" hidden>
+    <h2 style="margin:0">✅ Pedido reservado!</h2>
+    <p>Teus números:</p><p class="nums" id="payNums"></p>
+    <p style="text-align:center">Paga <b id="payTotal" style="color:var(--green);font-size:22px"></b> no Pix pra confirmar:</p>
+    <img class="qr" id="payQr" alt="QR Code Pix">
+    <button class="copybtn" id="copyPayload">📋 Copiar código Pix (copia e cola)</button>
+    <button class="copybtn" id="copyKey">📋 Copiar só a chave Pix</button>
+    <p style="text-align:center">Teu código de consulta (guarda!):<br><b class="nums" id="payCode"></b></p>
+    <p style="color:var(--muted)">Depois de pagar, a confirmação é feita pelo organizador. Consulta teu pedido aqui embaixo com WhatsApp + código.</p>
+  </div>
+
+  <div class="card"><h2 style="margin:0">🏆 Quem comprou mais</h2><table id="ranking"></table></div>
+  <div class="card"><h2 style="margin:0">🔥 Últimas compras</h2><table id="recent"></table></div>
+
+  <div class="card">
+    <h2 style="margin:0">🔎 Consultar meu pedido</h2>
+    <label>WhatsApp</label><input type="tel" id="lkPhone">
+    <label>Código de consulta</label><input type="text" id="lkCode">
+    <p class="err" id="lkErr"></p>
+    <button class="copybtn" id="lkBtn">Consultar</button>
+    <div id="lkResult"></div>
+  </div>
+
+  <div class="card"><small class="reg"><b>Regulamento:</b> bilhete R$ 2,99; a cada 10 bilhetes no mesmo pedido, cada bilhete baixa 1 centavo (10 = R$ 29,80; 20 = R$ 59,40; 100 = R$ 2,89 cada). Números gerados em sequência na reserva. Pagamento via Pix para tameirao.controle@gmail.com; a participação só vale após a confirmação do pagamento pelo organizador. Sorteio dia 31/12/2026 às 12h00 (horário de Brasília), entre os bilhetes pagos, com resultado registrado nesta página. Prêmio: chapéu de palha de carnaúba de aba larga da foto. Bilhetes premiados, quando houver, são revelados na confirmação do pagamento. Organizadores: Felipe (@304felipe) e Wagner (@wagner_tameirao), @dupla_naestrada.</small></div>
+</div>
+<div class="sticky"><div class="t" id="stickyTotal">R$ 29,80</div><button onclick="document.getElementById('buy').scrollIntoView({behavior:'smooth'})">PARTICIPAR 🎟️</button></div>
+<script>
+const $=id=>document.getElementById(id), fmt=c=>"R$ "+(c/100).toFixed(2).replace(".",",");
+let qty=10,lastOrder=null;
+const unit=q=>Math.max(1,299-Math.floor(q/10));
+function renderQty(){
+  qty=Math.max(1,parseInt($("qty").value)||1);$("qty").value=qty;
+  const u=unit(qty),t=u*qty;
+  $("total").textContent=fmt(t);$("stickyTotal").textContent=fmt(t);
+  $("unit").textContent=qty+" bilhete(s) × "+fmt(u)+" cada";
+  const falta=10-(qty%10);
+  $("hint").textContent=qty%10===0?"🔥 Preço já caiu! Bota mais 10 pra cair de novo.":"Faltam só "+falta+" bilhete(s) pro preço cair mais 1 centavo!";
+}
+[1,5,10,20,50,100].forEach(n=>{const b=document.createElement("button");b.textContent="+"+n;
+  b.onclick=()=>{$("qty").value=(parseInt($("qty").value)||0)+n;renderQty()};$("packs").appendChild(b)});
+$("minus").onclick=()=>{$("qty").value=Math.max(1,qty-1);renderQty()};
+$("plus").onclick=()=>{$("qty").value=qty+1;renderQty()};
+$("qty").oninput=renderQty;renderQty();
+for(let i=1;i<=5;i++){const im=document.createElement("img");im.src="/fotos/chapeu-"+i+".jpg";im.alt="Foto do chapéu "+i;
+  if(i===1)im.className="on";im.onclick=()=>{$("hero").src=im.src;document.querySelectorAll(".thumbs img").forEach(x=>x.classList.remove("on"));im.classList.add("on")};
+  $("thumbs").appendChild(im)}
+const drawAt=new Date("2026-12-31T12:00:00-03:00");
+setInterval(()=>{let s=Math.max(0,Math.floor((drawAt-Date.now())/1000));
+  $("cd-d").textContent=Math.floor(s/86400);$("cd-h").textContent=Math.floor(s%86400/3600);
+  $("cd-m").textContent=Math.floor(s%3600/60);$("cd-s").textContent=s%60},1000);
+async function loadState(){
+  const s=await(await fetch("/api/state")).json();
+  $("pct").textContent=s.percentSold+"%";$("barfill").style.width=s.percentSold+"%";
+  $("prizeInfo").textContent=s.prizeTickets.total?("🎁 Tem "+s.prizeTickets.left+" bilhete(s) premiado(s) escondido(s) esperando!"):"";
+  if(s.draw)$("drawInfo").textContent="🏆 Sorteado: número "+String(s.draw.n).padStart(4,"0")+" — "+s.draw.name+" ("+s.draw.city+")";
+  $("ranking").innerHTML=s.ranking.length?s.ranking.map((r,i)=>"<tr><td>"+(i+1)+"º "+r.name+" · "+r.city+"</td><td style='text-align:right'><b>"+r.qty+"</b> bilhetes</td></tr>").join(""):"<tr><td>Seja o primeiro! 🚀</td></tr>";
+  $("recent").innerHTML=s.recent.length?s.recent.map(r=>"<tr><td>"+r.name+" · "+r.city+"</td><td style='text-align:right'>"+r.qty+" bilhete(s)</td></tr>").join(""):"<tr><td>Ninguém ainda. Bora abrir o placar!</td></tr>";
+}
+loadState();setInterval(loadState,30000);
+$("buyBtn").onclick=async()=>{
+  $("err").textContent="";
+  const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({name:$("name").value,phone:$("phone").value,city:$("city").value,qty})});
+  const d=await r.json();
+  if(!r.ok){$("err").textContent=d.error;return}
+  lastOrder=d;$("pay").hidden=false;
+  $("payNums").textContent=d.numbers.map(n=>String(n).padStart(4,"0")).join(" · ");
+  $("payTotal").textContent=fmt(d.totalCents);$("payQr").src=d.pixQr;$("payCode").textContent=d.code;
+  $("pay").scrollIntoView({behavior:"smooth"});loadState();
+};
+async function copy(txt,btn){await navigator.clipboard.writeText(txt);const o=btn.textContent;btn.textContent="✅ Copiado!";setTimeout(()=>btn.textContent=o,2000)}
+$("copyPayload").onclick=e=>lastOrder&&copy(lastOrder.pixPayload,e.target);
+$("copyKey").onclick=e=>lastOrder&&copy(lastOrder.pixKey,e.target);
+$("lkBtn").onclick=async()=>{
+  $("lkErr").textContent="";$("lkResult").innerHTML="";
+  const r=await fetch("/api/lookup",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({phone:$("lkPhone").value,code:$("lkCode").value})});
+  const d=await r.json();if(!r.ok){$("lkErr").textContent=d.error;return}
+  const st={pendente:"⏳ Aguardando confirmação do Pix",pago:"✅ Pago e confirmado!",cancelado:"❌ Cancelado"}[d.status];
+  $("lkResult").innerHTML="<p><b>"+st+"</b></p><p class='nums'>"+d.numbers.map(n=>String(n).padStart(4,"0")).join(" · ")+"</p>"+
+    (d.prizes.length?"<p style='color:var(--yellow);font-weight:900'>🎁 Bilhete premiado: "+d.prizes.map(p=>String(p.n).padStart(4,"0")+" — "+p.prize).join("; ")+"</p>":"")+
+    (d.status==="pendente"?'<img class="qr" src="'+d.pixQr+'"><button class="copybtn" id="lkCopy">📋 Copiar código Pix</button>':"");
+  const b=$("lkCopy");if(b)b.onclick=e=>copy(d.pixPayload,e.target);
+};
+</script>
+</body>
+</html>
